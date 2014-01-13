@@ -2,7 +2,7 @@
 Image that you are running the site in production environment and following best practices for client-side page performance optimization. You are using script or style bundling and minification approach to reduce size of assets to download decreasing time to load for the page.
 
 ```
-@System.Web.Optimization.Styles.Render("~/Content/css")
+  @System.Web.Optimization.Styles.Render("~/Content/css")
 ```
 
 Let's assume that you received a bug report from the customer complaining that one of the page is not loading correctly. You navigate to the page and see something similar in console output:
@@ -19,10 +19,10 @@ By using FeatureSwitch [strategies](https://github.com/valdisiljuconoks/FeatureS
 For instance:
 
 ```
-[QueryString(Key = "DisableStyleOptimization")]
-public class StyleOptimizationDisabled : BaseFeature
-{
-}
+  [QueryString(Key = "DisableStyleOptimization")]
+  public class StyleOptimizationDisabled : BaseFeature
+  {
+  }
 ```
 
 feature will be turned on when you are passing `DisableStyleOptimization` in query string like: `.../site/?DisableStyleOptimization=true`.
