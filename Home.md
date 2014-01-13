@@ -1,4 +1,4 @@
-## Feature toggling framework for various types of applications
+## Feature Toggling Framework for Various Types of Applications
 Have you ever wrote the code like following to verify that either you have to disable or enable some functionality base on set of conditions (usually different sources):
 
 ```
@@ -43,7 +43,7 @@ To get started with FeatureSwitch you need to kick-off [FeatureSetBuilder](https
 
 By calling `Build` method you are triggering auto-discovery of features in current application domain loaded assemblies. Auto-discovery will look for classes inheriting from `FeatureSwitch.BaseFeature` class. Those are assumed to be features.
 
-## To check is feature enabled
+## Is Feature Enabled?
 After features have been discovered and set has been built you are able to check whether feature is enabled or not:
 
 ```
@@ -87,11 +87,11 @@ Sometimes it's required to store feature enabled state in more permanent storage
 Currently available writeable strategies:
 * HttpSession - using this strategy you can enable or disable feature and it will remain in this state as long as session is alive
 
-## Advanced context construction cases
+## Advanced Context Construction Cases
 At moment of current release of FeatureSwitch library we do have dependency on [structuremap](https://www.nuget.org/packages/structuremap/) in order to keep track of strategies and dependencies and also to support [constructor injection](http://en.wikipedia.org/wiki/Dependency_injection) for custom strategies if needed (this is subject for refactoring).
 Using dependency injection you are able to instruct `FeatureSetBuilder` how to construct context and which strategies to use and how to initialize them.
 
-### Disable auto-discovery
+### Disable Auto-Discovery
 Sometimes it's required to disable auto-discovery and use only predefined list of features.
 This can be accomplished using `action` parameter of `Build()` method:
 
@@ -103,7 +103,7 @@ This can be accomplished using `action` parameter of `Build()` method:
 This will add only `MySampleFeature` to the context and will not perform auto-discovery of features.
 
 
-### Custom strategy with dependency
+### Custom Strategy With Dependency
 Let's assume that we have a fancy strategy that is depended on even more fancier service to work properly:
 
 ```
@@ -121,5 +121,5 @@ To do so you can use `dependencyConfiguration` parameter of `Build()` method:
   builder.Build(dependencyConfiguration: ex => ex.For<ISampleInjectedInterface>().Use<SampleInjectedInterface>());
 ```
 
-## More information
+## More Information
 [More information](https://github.com/valdisiljuconoks/FeatureSwitch/wiki/Extending-FeatureSwitch-library) on extending FeatureSwitch library.
