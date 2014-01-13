@@ -41,7 +41,10 @@ To get started with FeatureSwitch you need to kick-off [FeatureSetBuilder](https
   builder.Build();
 ```
 
-By calling `Build` method you are triggering auto-discovery of features in current application domain loaded assemblies. Auto-discovery will look for classes inheriting from `FeatureSwitch.BaseFeature` class. Those are assumed to be features. After features have been discovered and set has been built you are able to check whether feature is enabled or not:
+By calling `Build` method you are triggering auto-discovery of features in current application domain loaded assemblies. Auto-discovery will look for classes inheriting from `FeatureSwitch.BaseFeature` class. Those are assumed to be features.
+
+## To check is feature enabled
+After features have been discovered and set has been built you are able to check whether feature is enabled or not:
 
 ```
   var isEnabled = FeatureContext.IsEnabled<MySampleFeature>();
