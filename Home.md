@@ -50,6 +50,8 @@ After features have been discovered and set has been built you are able to check
   var isEnabled = FeatureContext.IsEnabled<MySampleFeature>();
 ```
 
+You can also use some of the `IsEnabled` overloads for other usages.
+
 ## Strategies
 Whereas strategies are aspect in the library that is controlling either feature is enabled or disabled in the current circumstances. Strategy is an attribute you decorate your feature with:
 
