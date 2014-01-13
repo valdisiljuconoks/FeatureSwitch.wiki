@@ -1,11 +1,11 @@
-Feature Toggle Framework for various types of applications (Console host, ASP.NET, Windows Service).
+## Feature Toggle Framework for various types of applications
 
-Overview
+## Overview
 
-Setup (FeatureSet builder)
+## Setup (FeatureSet builder)
 
-Features
+## Features
 
-Strategies
+## Strategies
 
-More information
+## More information
