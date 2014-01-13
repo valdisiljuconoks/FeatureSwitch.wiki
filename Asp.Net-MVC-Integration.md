@@ -18,6 +18,7 @@ You have to call mapping procedure to register route to UI Control Panel. This c
 
 ```
   [assembly: OwinStartup(typeof(Startup))]
+
   namespace FeatureSwitch.AspNet.Sample
   {
       public partial class Startup
