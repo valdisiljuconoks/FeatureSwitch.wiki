@@ -105,6 +105,18 @@ This can be accomplished using `action` parameter of `Build()` method:
 This will add only `MySampleFeature` to the context and will not perform auto-discovery of features.
 
 
+## Strategy Swap
+Let's assume that for any reason you are required to change / swap built-in strategy with some other implementation. This can be used by using configuration expression while building feature set (`MySampleFeature` is configured to use `AppSettings` strategy):
+
+```csharp
+  var builder = new FeatureSetBuilder();
+  var container = builder.Build(ctx =>
+                  {
+                      ctx.AddFeature<MySampleFeature>();
+                      ctx.ForStrategy<AppSettings>().Use<SomeFancyStrategyImplementation>();
+                  });
+```
+
 ### Custom Strategy With Dependency
 Let's assume that we have a fancy strategy that is depended on even more fancier service to work properly:
 
