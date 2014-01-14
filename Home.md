@@ -1,14 +1,14 @@
 ## Feature Toggling Framework for Various Types of Applications
 Have you ever wrote the code like following to verify that either you have to disable or enable some functionality base on set of conditions (usually different sources):
 
-```
+```csharp
   if(ConfigurationManager.AppSettings["MyKey"] == "true")
       return ...;
 ```
 
 or something like this:
 
-```
+```csharp
   if(HttpContext.Current != null && HttpContext.Current.Session != null && HttpContext.Current.Session["MyKey"] == "true")
       return ...;
 ```
@@ -23,7 +23,7 @@ FeatureSwitch library is based on two basic aspects [features](https://github.co
 Feature is main aspect of FeatureSwitch library it's your logical feature representation - either it's enabled or disabled. You will need to define your features to work with FeatureSwitch library.
 To define your feature you have to create class that inherits from `FeatureSwitch.BaseFeature` class:
 
-```
+```csharp
   public class MySampleFeature : FeatureSwitch.BaseFeature
   {
   }
@@ -36,7 +36,7 @@ By default every feature is **disabled**.
 ## Setup (FeatureSet builder)
 To get started with FeatureSwitch you need to kick-off [FeatureSetBuilder](https://github.com/valdisiljuconoks/FeatureSwitch/blob/master/FeatureSwitch/FeatureSetBuilder.cs) by calling `Build()` instance method:
 
-```
+```csharp
   var builder = new FeatureSetBuilder();
   builder.Build();
 ```
@@ -46,7 +46,7 @@ By calling `Build` method you are triggering auto-discovery of features in curre
 ## Is Feature Enabled?
 After features have been discovered and set has been built you are able to check whether feature is enabled or not:
 
-```
+```csharp
   var isEnabled = FeatureContext.IsEnabled<MySampleFeature>();
 ```
 
@@ -55,7 +55,7 @@ You can also use some of the `IsEnabled` overloads for other usages.
 ## Strategies
 Whereas strategies are aspect in the library that is controlling either feature is enabled or disabled in the current circumstances. Strategy is an attribute you decorate your feature with:
 
-```
+```csharp
   [FeatureSwitch.Strategies.AppSettings(Key = "MySampleFeatureKey")]
   public class MySampleFeature : BaseFeature
   {
@@ -72,7 +72,7 @@ Currently FeatureSwitch release contains following built-in strategies:
 ## Multiple Strategies
 Single feature can support more that one strategy. For instance:
 
-```
+```csharp
   [AppSettings(Key = "StyleOptimizationDisabled")]
   [QueryString(Key = "DisableStyleOptimization", Order = 1)]
   public class StyleOptimizationDisabled : BaseFeature
@@ -97,7 +97,7 @@ Using dependency injection you are able to instruct `FeatureSetBuilder` how to c
 Sometimes it's required to disable auto-discovery and use only predefined list of features.
 This can be accomplished using `action` parameter of `Build()` method:
 
-```
+```csharp
   var builder = new FeatureSetBuilder();
   builder.Build(ctx => ctx.AddFeature<MySampleFeature>());
 ```
@@ -108,7 +108,7 @@ This will add only `MySampleFeature` to the context and will not perform auto-di
 ### Custom Strategy With Dependency
 Let's assume that we have a fancy strategy that is depended on even more fancier service to work properly:
 
-```
+```csharp
   public class StrategyWithConstructorParameterReader : BaseStrategyImpl
   {
       public StrategyWithConstructorParameterReader(ISampleInjectedInterface sample)
@@ -119,7 +119,7 @@ Let's assume that we have a fancy strategy that is depended on even more fancier
 So to properly configure dependency composition root we need to configure `FeatureSetBuilder` to inject `ISampleInjectedInterface` properly.
 To do so you can use `dependencyConfiguration` parameter of `Build()` method:
 
-```
+```csharp
   builder.Build(dependencyConfiguration: ex => ex.For<ISampleInjectedInterface>().Use<SampleInjectedInterface>());
 ```
 
