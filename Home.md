@@ -105,7 +105,7 @@ This can be accomplished using `action` parameter of `Build()` method:
 This will add only `MySampleFeature` to the context and will not perform auto-discovery of features.
 
 
-## Strategy Swap
+### Strategy Swap
 Let's assume that for any reason you are required to change / swap built-in strategy with some other implementation. This can be used by using configuration expression while building feature set (`MySampleFeature` is configured to use `AppSettings` strategy):
 
 ```csharp
