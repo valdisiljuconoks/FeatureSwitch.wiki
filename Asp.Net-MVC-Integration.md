@@ -110,5 +110,7 @@ If you need to restrict access to closed list of roles you can use one of the ex
   }
 ```
 
+Which means that only users in role "Administrators" can access control panel. Multiple roles should be separated by comma - ",".
+
 ## More Information
 [More information](https://github.com/valdisiljuconoks/FeatureSwitch/wiki/Extending-FeatureSwitch-library) on extending FeatureSwitch library.
