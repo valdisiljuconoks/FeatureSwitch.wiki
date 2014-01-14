@@ -110,3 +110,5 @@ If you need to restrict access to closed list of roles you can use one of the ex
   }
 ```
 
+## More Information
+[More information](https://github.com/valdisiljuconoks/FeatureSwitch/wiki/Extending-FeatureSwitch-library) on extending FeatureSwitch library.
