@@ -4,7 +4,7 @@ FeatureSwitch Asp.Net Mvc integration provides various helpers and UI to be used
 ## Setup
 In order to setup FeatureSwitch library you need to do [some stuff](https://github.com/valdisiljuconoks/FeatureSwitch/wiki#setup-featureset-builder). Using Asp.Net Mvc integration library setup procedure remains the same:
 
-```
+```csharp
   var builder = new FeatureSetBuilder();
   builder.Build();
 ```
@@ -18,7 +18,6 @@ You have to call mapping procedure to register route to UI Control Panel. This c
 
 ```csharp
   [assembly: OwinStartup(typeof(Startup))]
-
   namespace FeatureSwitch.AspNet.Sample
   {
       public partial class Startup
@@ -44,7 +43,7 @@ You have to call mapping procedure to register route to UI Control Panel. This c
 
 or
 
-```
+```csharp
   public class RouteConfig
   {
       public static void RegisterRoutes(RouteCollection routes)
@@ -60,7 +59,7 @@ By default UI Control Panel is accessible under `~/FeatureSwitch/`.
 ## Customize Route for UI Control Panel
 It's possible to customize route name for the control panel if it starts to conflict with something or for any other reasons. You can do it via any extension method for registering routes for control panel:
 
-```
+```csharp
   public partial class Startup
   {
       public void ConfigureFeatureToggle(IAppBuilder app)
