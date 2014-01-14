@@ -16,7 +16,7 @@ Below is sample screenshot from sandbox Asp.Net Mvc application:
 
 You have to call mapping procedure to register route to UI Control Panel. This could be done via Owin's IAppBuilder interface or through `RouteCollection` class.
 
-```
+```csharp
   [assembly: OwinStartup(typeof(Startup))]
 
   namespace FeatureSwitch.AspNet.Sample
