@@ -79,9 +79,34 @@ It's possible to customize route name for the control panel if it starts to conf
           routes.MapFeatureSwitch("FancyRouteName");
       }
   }
-
 ```
 
-
+After this registration control panel is available under `~/FancyRouteName/`.
 
 ## Securing UI Control Panel
+By default Mvc controller responsible for control panel is decorated with `[Authorize]` attribute which means that it's not available without authentication.
+However by default regardless of your role membership you can access control panel.
+If you need to restrict access to closed list of roles you can use one of the extension methods:
+
+```csharp
+  public partial class Startup
+  {
+      public void ConfigureFeatureToggle(IAppBuilder app)
+      {
+          var builder = new FeatureSetBuilder();
+          builder.Build();
+
+          app.MapFeatureSwitch().WithRoles("Administrators");
+      }
+  }
+
+  public class RouteConfig
+  {
+      public static void RegisterRoutes(RouteCollection routes)
+      {
+         ....
+          routes.MapFeatureSwitch().WithRoles("Administrators");
+      }
+  }
+```
+
