@@ -1,6 +1,9 @@
 ## Overview
+Using [FeatureSwitch](https://github.com/valdisiljuconoks/FeatureSwitch/wiki) library it's really easy to define feature that is enabled or disabled depending on environment, context or external circumstances.
+FeatureSwitch EPiServer integration library provides an easy way to integration UI Control Panel into [EPiServer CMS](http://www.episerver.com) platform for enabling or disabling particular feature on demand.
 
 ## Setup
+No special setup is needed in order to integrate FeatureSwitch EPiServer library it's done automatically by `InitializableModule` ([code](https://github.com/valdisiljuconoks/FeatureSwitch/blob/master/FeatureSwitch.EPiServer/FeatureSwitchInit.cs))
 
 ## Control Panel
 Control panel link is registered using `GuiPlugin` attribute from EPiServer library.
@@ -8,3 +11,10 @@ Control panel link is registered using `GuiPlugin` attribute from EPiServer libr
 
 Control Panel looks the same as mentioned in [Asp.Net Mvc integration library](https://github.com/valdisiljuconoks/FeatureSwitch/wiki/Asp.Net-MVC-Integration).
 ![](https://v0jmna.dm2301.livefilestore.com/y2pIYxarzkEZtw7zHql6cquBQ2D5WdHD49d8mMlPqwQNTTUErcagCgHJi-0QsdIBQCL6bCtVpASuFabr46BfRSmiwA7x_oDeYTIqfgnFsjD4G4/epi-panel.png?psid=1)
+
+## Security
+Currently UI Control Panel is mapped to `~/modules/FeatureSwitch` route and is secured by `Administrators` user group access security policy.
+Currently is you are using `InitializableModule` there is no easy way to customize this other than registering route and securing location by yourself (copy code from `FeatureSwitchInit.cs`).
+
+## More Information
+[More information](https://github.com/valdisiljuconoks/FeatureSwitch/wiki/Extending-FeatureSwitch-library) about extending FeatureSwitch library.
