@@ -1,3 +1,8 @@
-## Adding new strategies
+## Adding New Strategies
+TODO
 
-## Adding new writable strategies
+## Adding New Writable Strategies
+TODO
+
+## Adding New Configuration
+TODO
