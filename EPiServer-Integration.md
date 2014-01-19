@@ -14,7 +14,7 @@ Control Panel looks the same as mentioned in [Asp.Net Mvc integration library](h
 
 ## Security
 Currently UI Control Panel is mapped to `~/modules/FeatureSwitch` route and is secured by `Administrators` user group access security policy.
-Currently is you are using `InitializableModule` there is no easy way to customize this other than registering route and securing location by yourself (copy code from `FeatureSwitchInit.cs`).
+Currently if you are using `InitializableModule` there is no easy way to customize this other than registering route and securing location by yourself (copy code from `FeatureSwitchInit.cs`).
 
 ## More Information
 [More information](https://github.com/valdisiljuconoks/FeatureSwitch/wiki/Extending-FeatureSwitch-library) about extending FeatureSwitch library.
