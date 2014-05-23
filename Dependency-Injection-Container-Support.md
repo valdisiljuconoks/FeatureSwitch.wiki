@@ -1,0 +1,1 @@
+StructureMap direct dependency was removed from FeatureSwitch starting from 1.2 version.
