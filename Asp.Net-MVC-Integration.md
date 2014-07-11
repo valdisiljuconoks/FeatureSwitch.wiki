@@ -24,14 +24,14 @@ You have to call mapping procedure to register route to UI Control Panel. This c
       {
           public void Configuration(IAppBuilder app)
           {
-              ConfigureFeatureToggle(app);
+              ConfigureFeatures(app);
           }
       }
   }
 
   public partial class Startup
   {
-      public void ConfigureFeatureToggle(IAppBuilder app)
+      public void ConfigureFeatures(IAppBuilder app)
       {
           var builder = new FeatureSetBuilder();
           builder.Build();
@@ -62,7 +62,7 @@ It's possible to customize route name for the control panel if it starts to conf
 ```csharp
   public partial class Startup
   {
-      public void ConfigureFeatureToggle(IAppBuilder app)
+      public void ConfigureFeatures(IAppBuilder app)
       {
           var builder = new FeatureSetBuilder();
           builder.Build();
@@ -91,7 +91,7 @@ If you need to restrict access to closed list of roles you can use one of the ex
 ```csharp
   public partial class Startup
   {
-      public void ConfigureFeatureToggle(IAppBuilder app)
+      public void ConfigureFeatures(IAppBuilder app)
       {
           var builder = new FeatureSetBuilder();
           builder.Build();
