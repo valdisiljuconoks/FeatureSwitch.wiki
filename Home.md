@@ -63,11 +63,11 @@ Whereas strategies are aspect in the library that is controlling either feature 
 ```
 
 Currently FeatureSwitch release contains following built-in strategies:
-* AlwaysFalse - by using this strategy your feature will be always disabled
-* AlwaysTrue - this strategy will always make your feature shine
-* AppSettings - key under `<appSettings>` element either in web.config or app.config will control this feature state
-* HttpSession - if you need more permanent storage for your feature's state you can make use of Http session
-* QueryString - if you will provide magic key in query string, feature may enable or disable.
+* `AlwaysFalse` - by using this strategy your feature will be always disabled
+* `AlwaysTrue` - this strategy will always make your feature shine
+* `AppSettings` - key under `<appSettings>` element either in web.config or app.config will control this feature state
+* `HttpSession` - if you need more permanent storage for your feature's state you can make use of Http session
+* `QueryString` - if you will provide magic key in query string, feature may enable or disable.
 
 ## Multiple Strategies
 Single feature can support more that one strategy. For instance:
@@ -109,6 +109,14 @@ This will add only `MySampleFeature` to the context and will not perform auto-di
 Let's assume that for any reason you are required to change / swap built-in strategy with some other implementation. This can be used by using configuration expression while building feature set (`MySampleFeature` is configured to use `AppSettings` strategy):
 
 ```csharp
+
+  [FeatureSwitch.Strategies.AppSettings(Key = "MySampleFeatureKey")]
+  public class MySampleFeature : BaseFeature
+  {
+  }
+
+  ...
+
   var builder = new FeatureSetBuilder();
   var container = builder.Build(ctx =>
                   {
