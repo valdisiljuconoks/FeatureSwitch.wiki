@@ -104,6 +104,16 @@ This can be accomplished using `action` parameter of `Build()` method:
 
 This will add only `MySampleFeature` to the context and will not perform auto-discovery of features.
 
+If it's still needed to add arbitrary features and continue with auto-discovery of features this can be controlled via context `AutoDiscoverFeatures` property:
+
+```csharp
+  var builder = new FeatureSetBuilder();
+  builder.Build(ctx =>
+                {
+                    ctx.AddFeature<MySampleFeature>();
+                    ctx.AutoDiscoverFeatures = true;
+                });
+```
 
 ### Strategy Swap
 Let's assume that for any reason you are required to change / swap built-in strategy with some other implementation. This can be used by using configuration expression while building feature set (`MySampleFeature` is configured to use `AppSettings` strategy):
