@@ -8,7 +8,7 @@ FeatureSwitch recognizes two types of strategies:
 In order to implement your new initializable strategy it’s enough to implement `IStrategy` interface.
 
 ```csharp
-public class EmptyStrategy : IStrategy
+public class EmptyStrategyImpl : IStrategy
 {
     public void Initialize(ConfigurationContext configurationContext)
     {
@@ -20,7 +20,7 @@ We will get back to `ConfigurationContext` a bit later. So as you can see this s
 In order to implement your new read-only strategy it’s enough to implement `IStrategyStorageReader` interface.
 
 ```csharp
-public class SampleReader : IStrategyStorageReader
+public class SampleReaderImpl : IStrategyStorageReader
 {
     public void Initialize(ConfigurationContext configurationContext)
     {
@@ -47,7 +47,7 @@ You can access feature key via `ConfigurationContext.Key` (that is passed in `In
 To get rid of `Initialize` method and not bothering yourself to store `configurationContext` somewhere, you can inherit from `FeatureSwitch.Strategies.Implementations.BaseStrategyReaderImpl`. It will take care of this.
 
 ```csharp
-public class SampleReader : BaseStrategyReaderImpl
+public class SampleReaderImpl : BaseStrategyReaderImpl
 {
     public override bool Read()
     {
@@ -61,7 +61,7 @@ public class SampleReader : BaseStrategyReaderImpl
 To create writable strategy you need to either implement `IStrategyStorageWriter`:
 
 ```csharp
-public class SampleWriter : IStrategyStorageWriter
+public class SampleWriterImpl : IStrategyStorageWriter
 {
     public void Initialize(ConfigurationContext configurationContext)
     {
@@ -83,7 +83,7 @@ public class SampleWriter : IStrategyStorageWriter
 Or you can inherit from `FeatureSwitch.Strategies.BaseStrategyImpl` to reduce code a bit:
 
 ```csharp
-public class SampleWriter : BaseStrategyImpl
+public class SampleWriterImpl : BaseStrategyImpl
 {
     public override bool Read()
     {
@@ -108,6 +108,39 @@ public StrategyWithParameterReader(ISampleInjectedInterface sample)
     _sample = sample;
 }
 ```
+
+## Enable Your Strategy
+When new strategy has been implemented it’s important that you enable it.
+To enable new strategy you need to:
+* Create associated attribute that will be used to map your new strategy to particular feature marking that this feature is backed up by your strategy
+* Register this mapping in FeatureSwitch context.
+
+So, to create mapping attribute – you need just new class inheriting from `FeatureStrategyAttribute`:
+
+```csharp
+public class MyNewStrategy : FeatureStrategyAttribute
+{
+}
+```
+
+And you need to register new strategy implementation with particular attribute (if you are in [EPiServer]( https://github.com/valdisiljuconoks/FeatureSwitch/wiki/EPiServer-Integration) context – you can use [EPiServer’s InitializableModule]( http://world.episerver.com/documentation/Items/Developers-Guide/EPiServer-Framework/7/Initialization/Creating-an-Initialization-Module/), or if you are on your own – you can use [custom made initializable module]( https://github.com/valdisiljuconoks/InitializableModule) to register this mapping):
+
+```csharp
+var builder = new FeatureSetBuilder(new StructureMapDependencyContainer());
+builder.Build(ctx =>
+{
+    ctx.ForStrategy<MyNewStrategy>().Use<MyNewStrategyImpl>();
+});
+```
+
+And now you can use your new strategy on feature:
+
+```csharp
+[MyNewStrategy(Key = "MySampleFeatureKey")]
+public class MySampleFeature : BaseFeature
+{
+```
+
 
 ## Configuration Context of the Strategy
 `ConfigurationContext` is something that is needed for the strategy to initialize properly and get some info about feature “attached” to.
