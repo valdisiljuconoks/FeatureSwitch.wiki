@@ -40,4 +40,3 @@ This controls what is invoked when accessing Glimpse. You need to change Glimpse
 ```
 
 Now correct state should show up in FeatureSwitch control panel as `HttpSession` is now available for Glimpse's resources.
-*[eof]*
