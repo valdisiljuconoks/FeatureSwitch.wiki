@@ -175,7 +175,7 @@ Currently there is no built-in support for customizing configuration context (pr
 So in summary let's implement `IsLocalRequest` feature to check either we need to disable or enable some sort of functionality for local requests (one sample could be - that you don't need to include tracking script inside your markup if request is local).
 
 ### Create Feature
-This is source code for feature itslef:
+This is source code for feature itself:
 
 ```csharp
 [IsLocalRequestAttribute]
@@ -185,7 +185,7 @@ public class IsLocalRequest : BaseFeature
 ```
 
 ### Mapping from strategy to its implementation
-You need to provide a bit metadata to map from strategy to its implementation. This is done via `attributes`:
+You need to provide a bit of metadata to map from strategy to its implementation. This is done via `attribute`'s `DefaultImplementation` property (or via `FeatureSetContext` registration):
 
 ```csharp
 public class IsLocalRequestAttribute : FeatureStrategyAttribute
@@ -207,7 +207,7 @@ public class IsLocalRequestAttribute : FeatureStrategyAttribute
 
 Using `DefaultImplementation` you can now more quickly add required mapping (previously override using `ForStrategy<TStrategy>().Use<TImplementation>()` was needed inside IoC container).
 
-### Stategy Implementation
+### Strategy Implementation
 And strategy implementation is pretty straight forward:
 
 ```csharp
