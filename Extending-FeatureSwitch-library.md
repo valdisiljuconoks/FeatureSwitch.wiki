@@ -141,6 +141,22 @@ public class MySampleFeature : BaseFeature
 {
 ```
 
+Starting from v1.3.1 there is no need to register strategy mapping inside FeatureSetContext. Now you can define mapping directly inside `attribute`:
+
+```csharp
+public class MyNewStrategy : FeatureStrategyAttribute
+{
+    public override Type DefaultImplementation
+    {
+        get
+        {
+            return typeof(MyNewStrategyImpl);
+        }
+    }
+}
+```
+
+Strategy registration in FeatureSetContext is still supported and is intended to be used for swapping already registered strategy implementation with new one.
 
 ## Configuration Context of the Strategy
 `ConfigurationContext` is something that is needed for the strategy to initialize properly and get some info about feature “attached” to.
@@ -154,3 +170,52 @@ public interface IStrategy
 ```
 
 Currently there is no built-in support for customizing configuration context (providing ways to extend and hook into configuration context creation process), but this is something I’m looking into in future releases of FeatureSwitch library.
+
+## Putting it all together
+So in summary let's implement `IsLocalRequest` feature to check either we need to disable or enable some sort of functionality for local requests (one sample could be - that you don't need to include tracking script inside your markup if request is local).
+
+### Create Feature
+This is source code for feature itslef:
+
+```csharp
+[IsLocalRequestAttribute]
+public class IsLocalRequest : BaseFeature
+{
+}
+```
+
+### Mapping from strategy to its implementation
+You need to provide a bit metadata to map from strategy to its implementation. This is done via `attributes`:
+
+```csharp
+public class IsLocalRequestAttribute : FeatureStrategyAttribute
+{
+    public IsLocalRequestAttribute()
+    {
+        Key = "...";
+    }
+
+    public override Type DefaultImplementation
+    {
+        get
+        {
+            return typeof(IsLocalRequestStrategyImpl);
+        }
+    }
+}
+```
+
+Using `DefaultImplementation` you can now more quickly add required mapping (previously override using `ForStrategy<TStrategy>().Use<TImplementation>()` was needed inside IoC container).
+
+### Stategy Implementation
+And strategy implementation is pretty straight forward:
+
+```csharp
+public class IsLocalRequestStrategyImpl : BaseStrategyReaderImpl
+{
+    public override bool Read()
+    {
+        return HttpContext.Current != null && HttpContext.Current.Request.IsLocal;
+    }
+}
+```
