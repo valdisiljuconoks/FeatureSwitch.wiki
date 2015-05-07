@@ -13,7 +13,11 @@ Control Panel looks the same as mentioned in [Asp.Net Mvc integration library](h
 ![](https://v0jmna.dm2301.livefilestore.com/y2pIYxarzkEZtw7zHql6cquBQ2D5WdHD49d8mMlPqwQNTTUErcagCgHJi-0QsdIBQCL6bCtVpASuFabr46BfRSmiwA7x_oDeYTIqfgnFsjD4G4/epi-panel.png?psid=1)
 
 ## Security
-Currently UI Control Panel is mapped to `~/modules/FeatureSwitch` route and is secured by `Administrators` user group access security policy.
+Currently UI Control Panel is mapped to `~/modules/FeatureSwitch` route. By default following roles will have access to this route:
++ Administrators
++ CmsAdmins
++ WebAdmins
+
 Currently if you are using `InitializableModule` there is no easy way to customize this other than registering route and securing location by yourself (copy code from `FeatureSwitchInit.cs`).
 
 ## More Information
