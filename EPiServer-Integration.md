@@ -20,5 +20,10 @@ Currently UI Control Panel is mapped to `~/modules/FeatureSwitch` route. By defa
 
 Currently if you are using `InitializableModule` there is no easy way to customize this other than registering route and securing location by yourself (copy code from `FeatureSwitchInit.cs`).
 
+## EPiServer Related Strategies
+These are few strategies that are defined in EPiServer package and are mainly used in EPiServer context:
+* `EPiServerDatabase` - used if feature state is stored in [EPiServer Dynamic Data Store](http://world.episerver.com/documentation/Items/Developers-Guide/EPiServer-CMS/8/Dynamic-data-store/Dynamic-Data-Store/) storage
+* `EPiServerSite` - if feature state is dependent on the EPiServer site in which current request is made.
+
 ## More Information
 [More information](https://github.com/valdisiljuconoks/FeatureSwitch/wiki/Extending-FeatureSwitch-library) about extending FeatureSwitch library.
