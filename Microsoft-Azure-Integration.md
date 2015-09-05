@@ -1,7 +1,7 @@
 ## Cloud Configuration Support
 There is strategy in `FeatureSwitch.Azure` package that reads value from cloud configuration storage - `CloudConfiguration`.
 
-```
+```csharp
 [CloudConfiguration(Key = "ThisIsAzureConfigKey")]
 public class ThisFeatureIsInTheSkies : BaseFeature {}
 ```
