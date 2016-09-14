@@ -8,7 +8,7 @@ Install-Package FeatureSwitch.Glimpse
 
 Using `FeatureSwitch.Glimpse` package you can get an overview of your features and its state through `FeatureSwitch` tab.
 
-![](http://tech-fellow.net/wp-content/uploads/2015/01/glimpse-1.png)
+![](https://v0jmna.bn1304.livefilestore.com/y3prp9fv4fTq4f04NyOr2Iv0zzwenQtbkrsrSRpAkC3TptJiKQCwIX2i00_dTaQxqnGy_jMYXLOI4vB1B4-bOSfVUdbeRxvaMwyC_JqO8J2Ybx1kuZM5bUoKaXPM8rLQ72Xr4qOLIgWGLBb6uzc6AqrPb5ciUSGkpvxY8PBzkvMSXc/feature.switch-glimpse.png?psid=1)
 
 There is also an Glimpse's `resource` which provides you an access to FeatureSwitch control panel. You can enable/disable particular feature.
 
