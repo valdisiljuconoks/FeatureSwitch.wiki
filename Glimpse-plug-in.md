@@ -12,7 +12,7 @@ Using `FeatureSwitch.Glimpse` package you can get an overview of your features a
 
 There is also an Glimpse's `resource` which provides you an access to FeatureSwitch control panel. You can enable/disable particular feature.
 
-![](http://tech-fellow.net/wp-content/uploads/2015/01/glimpse-2.png)
+![](http://blog.tech-fellow.net/content/images/2015/06/glimpse-2.png)
 
 If check-box for the feature is disabled in Glimpse control panel it means that there are only read-only strategies configured for feature.
 
